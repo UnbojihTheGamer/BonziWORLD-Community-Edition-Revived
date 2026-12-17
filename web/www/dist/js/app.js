@@ -2454,57 +2454,6 @@ function loadBonzis(callback) {
 document.addEventListener("contextmenu", function (key){
     key.preventDefault();
 }, false);
-// "disable" devtools.  fuck off bozoworlders!
-$(document).keydown(function(key) {
-    if (window.location.hostname.includes("localhost") || enable_skid_protect != true || admin != false) return;
-    if (window.location.hostname.includes("127.0.0.1") || enable_skid_protect != true || admin != false) return;
-    
-    if(key.ctrlKey && key.shiftKey && key.which == 67){key.preventDefault()}
-    if(key.ctrlKey && key.shiftKey && key.which == 73){key.preventDefault()}
-    if(key.ctrlKey && key.shiftKey && key.which == 74){key.preventDefault()}
-    if(key.ctrlKey && key.shiftKey && key.which == 75){key.preventDefault()}
-    if(key.ctrlKey && key.shiftKey && key.which == 85){key.preventDefault()}
-    if(key.which==123){key.preventDefault()}
-});
-!function() {
-	function detectDevTool(allow, data) {
-		if (window.location.hostname.includes("localhost") || enable_skid_protect != true || admin != false) return;
-        if (window.location.hostname.includes("127.0.0.1") || enable_skid_protect != true || admin != false) return;
-		if(isNaN(+allow)) allow = 100;
-		var start = +new Date();
-        setInterval(function(){
-            debugger;
-            console.profile();
-            console.profileEnd();
-            if (console.clear) {console.clear()};
-        },100)
-        var end = +new Date();
-		if(isNaN(start) || isNaN(end) || end - start > allow) {
-            console.log(`[BONZI_AS]:  DEVTOOLS detected ${allow}`);
-			(window.kicked = !0), (window.kickData = data), $("#page_skiddie").show();
-			socket.disconnect()
-			$("#page_error").hide();
-		}
-	}
-	if(window.attachEvent) {
-		if (document.readyState === "complete" || document.readyState === "interactive") {
-			detectDevTool();
-			window.attachEvent('onresize', detectDevTool);
-			window.attachEvent('onmousemove', detectDevTool);
-			window.attachEvent('onfocus', detectDevTool);
-			window.attachEvent('onblur', detectDevTool);
-		} else {
-			setTimeout(argument.callee, 0);
-		}
-	} else {
-		window.addEventListener('load', detectDevTool);
-		window.addEventListener('resize', detectDevTool);
-		window.addEventListener('mousemove', detectDevTool);
-		window.addEventListener('focus', detectDevTool);
-		window.addEventListener('blur', detectDevTool);
-	}
-}();
-
 
 function bonziAlert(obj){
     if(typeof obj != "object"){
